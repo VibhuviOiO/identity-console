@@ -248,10 +248,10 @@ to it. The generated `run.sh` starts it with the rest of the kit.
 
 Validated against Keycloak **26.8.2** with a generated realm:
 
-- Alice signs in through OIDC PKCE, sees Rundeck, Jenkins and Grafana.
+- Alice signs in through OIDC PKCE and sees the applications assigned to her.
 - `/manage` loads the People matrix through the service account.
 - A form POST with no CSRF token returns **403**; a foreign `Origin` returns **403**.
-- Granting Bob Rundeck makes the card appear on his next sign-in; revoking it removes it again.
+- Granting Bob an application makes the card appear on his next sign-in; revoking it removes it again.
 - `/manage` as Bob returns **403**.
 - Admin reset writes a Mailpit e-mail (`Update Your Account`).
 - Repeated reset requests return **429** after the limit.
