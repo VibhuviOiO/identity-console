@@ -1,8 +1,8 @@
 {
   "name": "identity-console",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Identity Console for Keycloak \u2014 account center and simplified administration",
+  "description": "Identity Console for Keycloak — account center and simplified administration",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
