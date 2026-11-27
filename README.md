@@ -2,6 +2,8 @@
 
 Product: **Identity Console for Keycloak**. Image: `vibhuvioio/identity-console`.
 
+Docs: [Getting started](docs/getting-started.md) · [Admin guide](docs/admin-guide.md) · [Security](docs/security.md) · [Screenshots](docs/screenshots.md).
+
 A real Next.js App Router account center for a Keycloak realm. It uses OIDC authorization code + PKCE for sign-in,
 server-side Keycloak Admin API calls for account operations, encrypted server-side sessions, CSRF protection,
 rate limiting, Postgres/Valkey support and a durable audit log.
