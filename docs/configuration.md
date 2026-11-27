@@ -4,8 +4,8 @@
 
 | Variable | Purpose |
 |---|---|
-| `APP_URL` | Browser origin of Identity Console |
-| `KEYCLOAK_ISSUER` | `https://host/realms/<realm>` |
+| `APP_URL` | Browser origin; may be `http://localhost:3000` locally |
+| `KEYCLOAK_ISSUER` | `http(s)://host/realms/<realm>`; `http://localhost:8080/realms/identity` locally |
 | `KEYCLOAK_CLIENT_ID` | OIDC client, normally `account-center` |
 | `KEYCLOAK_CLIENT_SECRET` | OIDC client secret |
 | `KEYCLOAK_ADMIN_CLIENT_ID` | Service account client |

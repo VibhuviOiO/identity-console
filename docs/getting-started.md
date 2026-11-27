@@ -1,11 +1,46 @@
 # Getting started
 
+## Localhost, no DNS
+
+DNS is not required. For local development use HTTP and `localhost`.
+
+```bash
+APP_URL=http://localhost:3000
+KEYCLOAK_ISSUER=http://localhost:8080/realms/identity
+KEYCLOAK_CLIENT_ID=account-center
+KEYCLOAK_CLIENT_SECRET=local-secret
+KEYCLOAK_ADMIN_CLIENT_ID=identity-console-admin
+KEYCLOAK_ADMIN_CLIENT_SECRET=local-admin-secret
+SESSION_SECRET=local-session-secret-change-me
+DATABASE_URL=postgres://account_center:local@localhost:5432/account_center
+SMTP_HOST=localhost
+SMTP_PORT=1025
+```
+
+Create the Keycloak client with:
+
+```text
+Redirect URI: http://localhost:3000/api/auth/callback
+Web origin:   http://localhost:3000
+```
+
+Run the app:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000`. No `/etc/hosts`, no Caddy, no TLS, no DNS.
+For a full local Keycloak stack use the Keycloak Identity Kit `compose/local.yaml`.
+
+## Production
+
 ## Prerequisites
 
 - Keycloak 26.8.x
 - PostgreSQL
 - SMTP provider
-- a DNS name and TLS proxy
+- for production, a stable public URL and TLS (localhost is fine for local development)
 - Docker or a Node 24 runtime
 
 ## 1. Keycloak client

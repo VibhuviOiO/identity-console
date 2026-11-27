@@ -8,7 +8,7 @@ Identity Console is the account and simplified admin layer for a Keycloak realm.
 
 | Guide | What it covers |
 |---|---|
-| [Getting started](getting-started.md) | Deploy, configure the OIDC client and sign in |
+| [Getting started](getting-started.md) | Localhost or production; configure the OIDC client and sign in |
 | [Configuration](configuration.md) | Environment variables, database, SMTP, session secret |
 | [Admin guide](admin-guide.md) | Invites, roles, apps, MFA reset, audit and reviews |
 | [Applications and SSO](sso-apps.md) | Register OIDC/SAML apps and assign roles |
