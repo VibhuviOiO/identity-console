@@ -12,6 +12,8 @@ on:
     paths:
       - "**"
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -79,7 +81,7 @@ jobs:
 
   publish-image:
     name: Publish identity-console image
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
+    if: github.event_name == 'release' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')))
     needs: build
     permissions:
       contents: read
