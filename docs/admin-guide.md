@@ -60,3 +60,14 @@ Create a campaign, choose reviewer and due date. The snapshot is queued and pagi
 ![Audit](screenshots/10-audit.png)
 
 Every admin/security action is recorded with actor, target, action, result, source and timestamp. Retention is configurable; purge is audited.
+
+## Account menu
+
+The avatar in the header opens:
+
+- Manage your account;
+- Personal information;
+- Security and sign-in;
+- Sign out.
+
+No separate “Sign out” button is shown in the header.

@@ -6,7 +6,6 @@ import {
   ClipboardCheck,
   ClipboardList,
   LayoutDashboard,
-  LogOut,
   Palette,
   ScrollText,
   ShieldCheck,
@@ -20,6 +19,7 @@ import type { Session } from "@/lib/session";
 import { isWorkspaceAdmin } from "@/lib/workspace";
 import { getBranding } from "@/lib/branding";
 import { initials } from "@/lib/utils";
+import { AccountMenu } from "./account-menu";
 import { NavLink } from "./nav-link";
 
 export async function AppShell({ session, children }: { session: Session; children: React.ReactNode }) {
@@ -58,23 +58,7 @@ export async function AppShell({ session, children }: { session: Session; childr
                 Support
               </a>
             ) : null}
-            <span className="hidden text-right text-xs text-[var(--muted-foreground)] sm:block">
-              <span className="block font-medium text-[var(--foreground)]">{displayName}</span>
-              {session.email}
-            </span>
-            <span className="grid size-9 place-items-center rounded-full bg-[var(--muted)] text-xs font-semibold">
-              {initials(displayName)}
-            </span>
-            <form method="post" action="/api/auth/logout">
-              <input type="hidden" name="csrf" value={session.csrfToken} />
-              <button
-                type="submit"
-                className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-              >
-                <LogOut className="size-4" />
-                <span className="hidden sm:inline">Sign out</span>
-              </button>
-            </form>
+            <AccountMenu name={displayName} email={session.email || ""} csrf={session.csrfToken} />
           </div>
         </div>
       </header>

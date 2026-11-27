@@ -16,41 +16,7 @@ export type AppDefinition = {
   confidential: boolean;
 };
 
-const DEFAULT_APPS: AppDefinition[] = [
-  {
-    id: "rundeck",
-    clientId: "rundeck",
-    name: "Rundeck",
-    description: "Jobs, schedules and run history.",
-    href: process.env.RUNDECK_URL || "http://rundeck.regulsoft.com:8088",
-    initial: "R",
-    accent: "from-teal-500/15 to-teal-500/5 text-teal-700",
-    protocol: "oidc",
-    confidential: false,
-  },
-  {
-    id: "jenkins",
-    clientId: "jenkins",
-    name: "Jenkins",
-    description: "Pipelines, builds and deploy jobs.",
-    href: process.env.JENKINS_URL || "http://jenkins.regulsoft.com:8088",
-    initial: "J",
-    accent: "from-orange-500/15 to-orange-500/5 text-orange-700",
-    protocol: "oidc",
-    confidential: false,
-  },
-  {
-    id: "grafana",
-    clientId: "grafana",
-    name: "Grafana",
-    description: "Dashboards, metrics and alerts.",
-    href: process.env.GRAFANA_URL || "http://grafana.regulsoft.com:8088",
-    initial: "G",
-    accent: "from-yellow-500/15 to-yellow-500/5 text-yellow-700",
-    protocol: "oidc",
-    confidential: false,
-  },
-];
+const DEFAULT_APPS: AppDefinition[] = [];
 
 type AppRow = {
   client_id: string;
@@ -86,17 +52,6 @@ async function readApps(workspaceId: string): Promise<AppDefinition[]> {
 }
 
 export async function appDefinitions(workspaceId = currentWorkspaceId()): Promise<AppDefinition[]> {
-  const rows = await readApps(workspaceId);
-  if (rows.length > 0) return rows;
-  for (const app of DEFAULT_APPS) {
-    await execute(
-      `INSERT INTO applications
-        (client_id, name, description, href, initial, accent, protocol, confidential, created_at, workspace_id)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT (client_id) DO NOTHING`,
-      [app.clientId, app.name, app.description, app.href, app.initial, app.accent, app.protocol, app.confidential ? 1 : 0, Date.now(), workspaceId],
-    );
-  }
   return readApps(workspaceId);
 }
 

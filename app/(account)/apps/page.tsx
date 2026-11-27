@@ -83,9 +83,7 @@ export default async function ConnectedAppsPage({
               <p className="font-medium">No connected apps</p>
               <p className="mt-1 text-sm text-[var(--muted-foreground)]">Apps appear here after they receive consent to your account.</p>
             </div>
-            <a href={process.env.RUNDECK_URL || "http://rundeck.regulsoft.com:8088"} target="_blank" rel="noreferrer" className={buttonClass("outline", "sm")}>
-              Open Rundeck <ExternalLink className="size-3" />
-            </a>
+            <p className="text-xs text-[var(--muted-foreground)]">Ask an administrator to connect your first OIDC or SAML application.</p>
           </CardContent>
         </Card>
       )}

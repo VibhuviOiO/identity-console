@@ -32,7 +32,7 @@ export default async function GroupsPage({
       <PageHeader
         eyebrow="Admin"
         title="Groups"
-        description="Groups carry Keycloak roles. Put a person in rundeck-users and they get Rundeck access on their next sign-in."
+        description="Groups carry Keycloak roles. Put a person in a product group and they get that product on their next sign-in."
         action={<Link href="/manage" className={buttonClass("outline", "sm")}>People &amp; access</Link>}
       />
       {ok ? <Notice tone="success">{ok === "created" ? "Group created." : "Group membership updated."}</Notice> : null}

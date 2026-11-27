@@ -51,3 +51,9 @@
 ## Signed out
 
 ![Signed out](screenshots/13-signed-out.png)
+
+## Account menu
+
+![Account menu](screenshots/14-account-menu.png)
+
+The header uses a Google-style account menu: avatar, **Manage your account**, security and **Sign out**.
