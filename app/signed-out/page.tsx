@@ -11,6 +11,7 @@ export default async function SignedOutPage() {
   const session = await getSession();
   if (session) redirect("/overview");
   const branding = await getBranding();
+  const selfSignup = process.env.ALLOW_SELF_SIGNUP === "true";
 
   return (
     <main className="surface-grid flex min-h-screen items-center justify-center px-4 py-12">
@@ -33,6 +34,13 @@ export default async function SignedOutPage() {
           Sign in
           <ArrowRight className="size-4" />
         </Link>
+        <p className="mt-4 text-center text-xs">
+          {selfSignup ? (
+            <Link href="/signup" className="font-medium text-[var(--primary)] underline">Create an account</Link>
+          ) : (
+            <span className="text-[var(--muted-foreground)]">Accounts are invite-only. Ask an administrator for an invitation.</span>
+          )}
+        </p>
         <p className="mt-4 text-center text-[11px] text-[var(--muted-foreground)]">
           Secured by Keycloak · OIDC authorization code + PKCE
         </p>
